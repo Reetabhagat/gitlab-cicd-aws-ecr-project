@@ -11,9 +11,12 @@ build:
 
 docker-build:
   stage: docker
-  image: docker:latest
+  image: docker:24.0.5
   services:
-    - docker:dind
+    - docker:24.0.5-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
   script:
+    - docker info
     - docker build -t myapp .
     - echo "Docker image built successfully 🐳"
